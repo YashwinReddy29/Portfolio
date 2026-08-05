@@ -1,0 +1,85 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@100..800&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #06060f;
+  --emerald: #0EF0A4;
+  --amber: #F5A623;
+  --violet: #9B59FF;
+  --text: #F0F0FA;
+  --muted: rgba(240,240,250,0.4);
+  --border: rgba(240,240,250,0.07);
+  --card: rgba(240,240,250,0.03);
+}
+
+* { font-family: 'JetBrains Mono', monospace !important; box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); overflow-x: hidden; cursor: none; }
+::selection { background: rgba(14,240,164,0.2); color: var(--emerald); }
+::-webkit-scrollbar { width: 2px; }
+::-webkit-scrollbar-thumb { background: rgba(14,240,164,0.25); }
+
+/* Perspective floor grid — the key depth element */
+.floor-grid {
+  position: fixed;
+  bottom: 0;
+  left: -100%;
+  right: -100%;
+  height: 75vh;
+  background-image:
+    linear-gradient(rgba(14,240,164,0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(14,240,164,0.045) 1px, transparent 1px);
+  background-size: 72px 72px;
+  transform: perspective(900px) rotateX(78deg);
+  transform-origin: 50% 100%;
+  mask-image: linear-gradient(to top, rgba(0,0,0,0.5) 0%, transparent 75%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Horizon glow */
+.horizon {
+  position: fixed;
+  bottom: 25vh;
+  left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(14,240,164,0.25) 30%, rgba(155,89,255,0.25) 70%, transparent 100%);
+  filter: blur(3px);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.horizon::after {
+  content: '';
+  position: absolute;
+  inset: -8px 10% -8px 10%;
+  background: inherit;
+  filter: blur(16px);
+  opacity: 0.4;
+}
+
+/* Section card feel */
+.section-card {
+  background: rgba(6,6,15,0.85);
+  border: 1px solid rgba(240,240,250,0.07);
+  backdrop-filter: blur(4px);
+}
+
+/* Status pulse */
+@keyframes statusPulse {
+  0%,100% { box-shadow: 0 0 0 0 rgba(14,240,164,0.4); }
+  50% { box-shadow: 0 0 0 5px rgba(14,240,164,0); }
+}
+.status-pulse { animation: statusPulse 2.5s ease-in-out infinite; }
+
+/* Cursor none everywhere */
+a, button { cursor: none !important; }
+
+/* Progress bar for loading */
+@keyframes scanRight { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+.scan-line { animation: scanRight 1.5s ease-in-out infinite; }
+
+/* Blink for cursor */
+@keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0; } }
+.blink { animation: blink 1s step-end infinite; }
